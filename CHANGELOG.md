@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.7
+
+* **Breaking many walls at once.** The "walls hit" dialog has an **All walls** checkbox, plus **Only those that break** and **None** shortcuts, and a **Break all** button that breaks every wall listed in one click. A long list scrolls instead of growing past the screen.
+
 ## 1.1.6
 
 * Fixed: after changing scenes, the auras of the previous scene could stay on screen as a still picture. The effects layer stopped drawing while the old scene was being torn down, without wiping its last frame, and a scene with no auras or effects never drew over it. The layer is now wiped whenever drawing stops and on every scene change.

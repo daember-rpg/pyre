@@ -81,3 +81,9 @@
 .pyre-studio .ps-suggest li { padding: 5px 10px; font-size: 13px; color: var(--pm-parchment); cursor: pointer; }
 .pyre-studio .ps-suggest li b { color: #e8a06b; font-weight: 600; }
 .pyre-studio .ps-suggest li:hover, .pyre-studio .ps-suggest li.on { background: rgba(164, 83, 47, 0.25); }
+
+/* Wall dialog: shortcuts and a list that scrolls when a blast reaches many walls */
+.pyre-wall-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 4px 0 6px; padding-bottom: 6px; border-bottom: 1px solid rgba(233, 220, 192, 0.15); }
+.pyre-wall-bar .pyre-wall-all { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; margin-right: auto; }
+.pyre-wall-bar button { width: auto; flex: none; padding: 2px 10px; line-height: 1.6; height: auto; font-size: 12px; }
+.pyre-wall-list { max-height: 50vh; overflow-y: auto; }

@@ -395,7 +395,11 @@
       "KindDefault": {
         "door": "Default for doors ({name})",
         "window": "Default for windows ({name})"
-      }
+      },
+      "SelectAll": "All walls ({n})",
+      "OnlyBreaking": "Only those that break ({n})",
+      "SelectNone": "None",
+      "BreakAll": "Break all ({n})"
     },
     "Weapon": {
       "axe": "Axe (heavy chop, gash)",

@@ -191,8 +191,31 @@ async function confirmDialog(name, total, rows) {
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const list = rows.map((r, i) => `<label class="pyre-wall-row"><input type="checkbox" name="w${i}" ${r.breaks ? "checked" : ""}>
     <span><b>${esc(r.M.name)}</b> · ${r.eff.notes.length ? `<i>${esc(r.eff.notes.join(", "))}</i> · ` : ""}${t("Walls.Row", { dealt: r.dealt, hardness: r.M.hardness })} · ${r.breaks ? `<em>${t("Walls.Breaks")}</em>` : t("Walls.LeftAt", { hp: Math.max(1, r.left), max: r.M.hp })}</span></label>`).join("");
-  const content = `<p>${t("Walls.Dealt", { name: esc(name), total })}</p><div class="pyre-wall-list">${list}</div>
+  const nBreak = rows.filter((r) => r.breaks).length;
+  // Shortcuts for big blasts: tick every wall, none, or only the ones whose HP runs out
+  const bar = rows.length > 1 ? `<div class="pyre-wall-bar">
+      <label class="pyre-wall-all"><input type="checkbox" data-pyre-all> ${t("Walls.SelectAll", { n: rows.length })}</label>
+      <button type="button" data-pyre-pick="breaks">${t("Walls.OnlyBreaking", { n: nBreak })}</button>
+      <button type="button" data-pyre-pick="none">${t("Walls.SelectNone")}</button>
+    </div>` : "";
+  const content = `<p>${t("Walls.Dealt", { name: esc(name), total })}</p>${bar}<div class="pyre-wall-list">${list}</div>
     <p class="hint">${t("Walls.DialogHint")}</p>`;
+  const wire = (root) => {
+    if (!root || root.dataset.pyreWired) return;
+    root.dataset.pyreWired = "1";
+    const boxes = () => [...root.querySelectorAll('.pyre-wall-list input[type="checkbox"]')];
+    const all = root.querySelector("[data-pyre-all]");
+    const sync = () => { if (!all) return; const b = boxes(), on = b.filter((x) => x.checked).length; all.checked = on === b.length; all.indeterminate = on > 0 && on < b.length; };
+    all?.addEventListener("change", () => { for (const x of boxes()) x.checked = all.checked; sync(); });
+    root.querySelectorAll("[data-pyre-pick]").forEach((btn) => btn.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      const mode = btn.dataset.pyrePick;
+      boxes().forEach((x, i) => { x.checked = mode === "breaks" ? !!rows[i]?.breaks : false; });
+      sync();
+    }));
+    root.querySelector(".pyre-wall-list")?.addEventListener("change", sync);
+    sync();
+  };
   const DialogV2 = foundry.applications?.api?.DialogV2;
   if (!DialogV2) return new Set(rows.map((r, i) => (r.breaks ? i : -1)).filter((i) => i >= 0));
   try {
@@ -202,8 +225,10 @@ async function confirmDialog(name, total, rows) {
       buttons: [
         { action: "apply", label: t("Walls.Apply"), icon: "fa-solid fa-hammer", default: true,
           callback: (event, button) => { const f = button.form; return rows.map((r, i) => (f.elements[`w${i}`]?.checked ? i : -1)).filter((i) => i >= 0); } },
+        ...(rows.length > 1 ? [{ action: "all", label: t("Walls.BreakAll", { n: rows.length }), icon: "fa-solid fa-burst", callback: () => rows.map((r, i) => i) }] : []),
         { action: "ignore", label: t("Walls.Ignore"), icon: "fa-solid fa-xmark", callback: () => null },
       ],
+      render: (event, dialog) => wire(dialog?.element ?? event?.target?.element ?? null),
       rejectClose: false,
     });
     return Array.isArray(result) ? new Set(result) : null;
