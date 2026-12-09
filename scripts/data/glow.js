@@ -32,4 +32,10 @@ export const AURAS = {
   freezing:    { name: "Freezing",    style: 21, layer: "over", tint: [0.7, 0.88, 1.0],  dot: "#b4e0ff", from: "persistent cold damage" },
   shocked:     { name: "Shocked",     style: 22, layer: "over", tint: [0.55, 0.7, 1.0],  dot: "#8cb4ff", from: "persistent electricity damage" },
   poisoned:    { name: "Poisoned",    style: 23, layer: "over", tint: [0.3, 0.6, 0.12],  dot: "#4f9a1f", from: "persistent poison damage" },
+  resonating:  { name: "Resonating",  style: 24, layer: "over", tint: [0.95, 0.85, 0.6], dot: "#f2d898", from: "persistent sonic damage" },
+  forcebound:  { name: "Force-struck", style: 25, layer: "over", tint: [0.7, 0.5, 1.0],  dot: "#b080ff", from: "persistent force damage" },
+  mindburn:    { name: "Mind-burned", style: 26, layer: "over", tint: [1.0, 0.45, 0.85], dot: "#ff74d8", from: "persistent mental damage" },
+  haunted:     { name: "Haunted",     style: 27, layer: "over", tint: [0.7, 0.85, 1.0],  dot: "#b4d8ff", from: "persistent spirit damage" },
+  seared:      { name: "Seared",      style: 28, layer: "over", tint: [1.0, 0.88, 0.5],  dot: "#ffe08a", from: "persistent vitality damage" },
+  withering:   { name: "Withering",   style: 29, layer: "over", tint: [0.6, 0.25, 0.9],  dot: "#9a42e6", from: "persistent void damage" },
 };

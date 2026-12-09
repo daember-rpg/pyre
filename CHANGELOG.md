@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+* **Every persistent damage type has its own aura.** New: sonic (shuddering rings), force (flickering violet shards), mental (pink wisps around the head), spirit (rising ghost-wisps), vitality (searing light and sparks) and void (black tendrils in a dark halo). Persistent piercing, slashing and bludgeoning show as bleeding.
+* Fixed: the flames of persistent fire (and any aura reaching far out) could be cut off by a straight edge. Auras now fade out before the edge of the square they are drawn on.
+
 ## 1.1.7
 
 * **Breaking many walls at once.** The "walls hit" dialog has an **All walls** checkbox, plus **Only those that break** and **None** shortcuts, and a **Break all** button that breaks every wall listed in one click. A long list scrolls instead of growing past the screen.

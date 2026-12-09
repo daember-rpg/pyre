@@ -799,7 +799,7 @@ void main(){
     // Burning: flames licking outward and up from the rim
     float n = texture2D(uNoise, vec2(a*0.5 + uSeed, r*1.6 - t*0.9)).r*0.6 + texture2D(uNoise, vec2(a*1.3, r*3.0 - t*1.6)).g*0.4;
     float up = max(p.y, 0.0)*0.8;
-    float top = D*(1.15 + 0.75*n) + up*n;
+    float top = min(D*(1.15 + 0.75*n) + up*n, 0.9);
     float f = smoothstep(D*0.9, D*1.0, r)*(1.0 - smoothstep(top - 0.06, top, r));
     float heat = 1.0 - clamp((r - D)/(top - D + 0.001), 0.0, 1.0);
     vec3 fire = mix(vec3(0.9, 0.15, 0.02), vec3(1.0, 0.85, 0.4), heat*heat);
@@ -996,6 +996,62 @@ void main(){
         add += mix(uTint, vec3(1.0), 0.5)*exp(-d*d/0.00006)*on*1.6 + uTint*exp(-d*d/0.002)*on*0.35;
       }
       add += uTint*ring(r, D*1.0, 0.01)*(0.2 + 0.2*step(0.8, hash(floor(t*12.0))));
+    } else if(S > 23.5 && S < 24.5){
+      // Persistent sonic: the air shudders in tight rings that ripple out and wobble
+      float w = r - D*0.98;
+      float wob = 0.012*sin(a*9.0 + t*14.0);
+      float waves = pow(0.5 + 0.5*sin((w + wob)*90.0 - t*18.0), 8.0);
+      float fade = smoothstep(0.0, 0.015, w)*(1.0 - smoothstep(D*0.15, D*0.5, w));
+      add += uTint*waves*fade*1.1 + uTint*ring(r, D*1.0 + wob, 0.01)*0.6;
+    } else if(S > 24.5 && S < 25.5){
+      // Persistent force: shards of violet force that flicker on the rim like a cracking shell
+      float k = floor(a/(2.0*PI)*14.0 + 7.0);
+      float fa = fract(a/(2.0*PI)*14.0);
+      float on = step(0.45, hash(k + floor(t*5.0 + hash(k)*3.0)*7.1));
+      float shard = step(D*0.98, r)*(1.0 - smoothstep(D*1.1 - 0.012, D*1.1, r))*smoothstep(0.04, 0.12, fa)*smoothstep(0.96, 0.88, fa);
+      add += uTint*shard*on*1.2 + uTint*ring(r, D*1.1, 0.006)*on*0.8 + uTint*ring(r, D, 0.012)*0.35;
+    } else if(S > 25.5 && S < 26.5){
+      // Persistent mental: pink psychic wisps wheeling around the head, the mind under attack
+      for(int i = 0; i < 6; i++){
+        float fi = float(i);
+        float ang = t*(1.2 + 0.25*fi) + fi*1.05;
+        vec2 c = vec2(cos(ang)*D*0.75, D*0.95 + sin(ang)*D*0.25);
+        vec2 tail = vec2(-sin(ang), cos(ang)*0.33);
+        vec2 q = p - c;
+        float along = dot(q, normalize(tail)), side = dot(q, vec2(-normalize(tail).y, normalize(tail).x));
+        float wisp = exp(-side*side/0.0007)*smoothstep(0.17, 0.0, along)*smoothstep(-0.015, 0.0, along);
+        add += uTint*(wisp*1.0 + exp(-dot(q, q)/0.0012)*1.3);
+      }
+      add += uTint*ring(r, D*1.02, 0.03)*(0.3 + 0.2*sin(t*3.0));
+    } else if(S > 26.5 && S < 27.5){
+      // Persistent spirit: pale ghost-wisps rising off the token and fading
+      for(int i = 0; i < 8; i++){
+        float h = hash(float(i)*3.9 + uSeed*2.0);
+        float life = fract(t*0.3 + h*2.0);
+        float x = (h - 0.5)*D*1.7 + 0.04*sin(t*1.7 + h*9.0 + life*6.0);
+        vec2 c = vec2(x, -D*0.3 + life*D*1.9);
+        vec2 q = (p - c)/vec2(0.05, 0.11);
+        add += uTint*exp(-dot(q, q)*1.5)*sin(life*PI)*1.2;
+      }
+      add += uTint*ring(r, D*1.01, 0.03)*0.4;
+    } else if(S > 27.5 && S < 28.5){
+      // Persistent vitality: searing gold-white light on the rim, sparks drifting up
+      float n = texture2D(uNoise, vec2(a*0.8 + t*0.1, t*0.3)).r;
+      add += uTint*ring(r, D*1.0, 0.02 + 0.02*n)*(1.0 + 0.6*n) + vec3(1.0)*ring(r, D*1.0, 0.006)*0.8;
+      for(int i = 0; i < 8; i++){
+        float h = hash(float(i)*5.1 + uSeed);
+        float life = fract(t*0.6 + h*2.0);
+        float ang = h*2.0*PI;
+        vec2 c = vec2(cos(ang), sin(ang))*D*1.02 + vec2(0.0, life*0.22);
+        add += mix(uTint, vec3(1.0), 0.5)*exp(-dot(p - c, p - c)/0.00015)*sin(life*PI)*1.5;
+      }
+    } else if(S > 28.5 && S < 29.5){
+      // Persistent void: black tendrils clawing inward from a dark halo, a thin violet edge
+      float n = texture2D(uNoise, vec2(a*1.2 + uSeed, r*2.5 + t*0.25)).r;
+      float halo = smoothstep(D*0.9, D*1.05, r)*(1.0 - smoothstep(D*1.2, D*1.55, r));
+      float tend = smoothstep(0.45, 0.65, n)*smoothstep(D*1.45, D*0.85, r)*smoothstep(D*0.45, D*0.85, r);
+      dark = max(halo*0.55, tend*0.8); darkCol = vec3(0.02, 0.0, 0.04);
+      add += uTint*ring(r, D*1.02, 0.01)*(0.5 + 0.4*sin(t*2.0 + a*3.0));
     } else {
       // Persistent poison: a heavy, dark green mist clinging low around the token
       float n = texture2D(uNoise, p*0.7 + vec2(uSeed - t*0.03, t*0.02)).r;
@@ -1024,7 +1080,8 @@ void main(){
     float n = texture2D(uNoise, vec2(a*0.6, t*0.2)).r;
     add += uTint*ring(r, D*(1.0 + 0.04*(n - 0.5)), 0.018)*0.45;
   }
-  float L = uLife;
+  // Fade out before the edge of the square the aura is drawn on, so nothing is ever cut off
+  float L = uLife*(1.0 - smoothstep(0.8, 0.97, max(abs(p.x), abs(p.y))));
   gl_FragColor = vec4(add*L + darkCol*dark*L, dark*L);
 }`;
 

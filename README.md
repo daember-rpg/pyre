@@ -61,7 +61,7 @@ Pyre gives a lasting aura to the conditions that change how a creature looks or 
 | Restrained, Grabbed | two chains crossing the token |
 | Immobilized | roots holding the lower half |
 | Invisible | a faint shimmer, seen only by the GM |
-| Persistent damage | fire: flames · bleed: drops · acid: bubbling · cold: frost spikes and flakes · electricity: snapping arcs · poison: a heavy green mist |
+| Persistent damage | fire: flames · bleed (and piercing, slashing, bludgeoning): drops · acid: bubbling · cold: frost spikes and flakes · electricity: snapping arcs · poison: a heavy green mist · sonic: shuddering rings · force: flickering violet shards · mental: pink wisps around the head · spirit: rising ghost-wisps · vitality: searing light and sparks · void: black tendrils in a dark halo |
 
 Also: Shield, Mystic Armor and similar protections (a force bubble); the Light spell (a lantern glow at the feet); and other spell effects, as a blessing or a hex coloured by the caster's tradition.
 

@@ -10,11 +10,15 @@ const PLANE = new THREE.PlaneGeometry(1, 1);
 const MAX_PER_TOKEN = 3;
 // When a creature has many, the most telling ones show (up to three)
 const PRIORITY = ["petrified", "paralyzed", "stunned", "restrained", "immobilized", "shielded", "burning", "freezing", "shocked", "corroding",
+  "withering", "seared", "mindburn", "forcebound", "resonating", "haunted",
   "frightened", "confused", "fascinated", "doomed", "slowed", "quickened", "hexed", "blessed", "dazzled", "lit", "bleeding", "poisoned", "sickened", "invisible"];
 /** PF2e condition → aura, where the names differ */
 const CONDITION_AURA = { grabbed: "restrained" };
 /** Persistent damage type → aura */
-const PERSISTENT_AURA = { fire: "burning", bleed: "bleeding", acid: "corroding", cold: "freezing", electricity: "shocked", poison: "poisoned" };
+const PERSISTENT_AURA = { fire: "burning", bleed: "bleeding", acid: "corroding", cold: "freezing", electricity: "shocked", poison: "poisoned",
+  sonic: "resonating", force: "forcebound", mental: "mindburn", spirit: "haunted", vitality: "seared", void: "withering",
+  // Weapon wounds that keep hurting read as bleeding
+  piercing: "bleeding", slashing: "bleeding", bludgeoning: "bleeding" };
 
 /**
  * Scene levels (Foundry V14): a token on another floor than the one being viewed is not drawn, and neither is its aura.
